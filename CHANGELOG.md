@@ -7,6 +7,11 @@ Colophon uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Books with color or grayscale inline photos now use both reading columns
+  when the terminal is wide enough.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

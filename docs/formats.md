@@ -56,3 +56,7 @@ Images need a terminal with a graphics backend that Colophon supports. When
 inline images are not available, Colophon shows a caption or a placeholder
 based on the image settings. Open Settings with `S` to change the image mode
 and inline height.
+
+On wide terminals, the reader shows inline photos in the same two columns
+as the text. A photo that reaches the bottom of the left column continues
+at the top of the right column. Its caption follows the last row of the photo.

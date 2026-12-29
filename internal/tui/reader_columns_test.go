@@ -2,12 +2,12 @@ package tui
 
 import (
 	"fmt"
+	"image"
 	"reflect"
 	"strings"
 	"testing"
 	"unicode/utf8"
 
-	"github.com/aliefe04/colophon/internal/reader"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -115,15 +115,75 @@ func TestTwoColumnPageTurnsCoverLongParagraphExactlyOnce(t *testing.T) {
 	}
 }
 
-func TestOverlayPhotosKeepOneColumn(t *testing.T) {
-	photo := reader.EmbeddedImage{LineOffset: 1, Alt: "Photo", Width: 2, Height: 2}
-	content := &reader.BookContent{Chapters: []reader.Chapter{{Lines: []string{"Before photo.", "AFTER_PHOTO"}, Images: []reader.EmbeddedImage{photo}}}}
-	m := newReaderModel(content, "photo-columns", "Photo columns", nil, 160, 24)
-	if got := m.columns(); got != 1 {
-		t.Fatalf("columns with overlaid photos = %d, want 1", got)
+func TestOverlayPhotoInRightColumn(t *testing.T) {
+	for _, mode := range []string{"color", "grayscale"} {
+		t.Run(mode, func(t *testing.T) {
+			m := photoReader(t)
+			m.width, m.height = 160, 24
+			m.prefs.ImageMode, m.prefs.ImageHeight = mode, 4
+			m.prefs.VerticalMargin = 1
+			ch := &m.content.Chapters[0]
+			ch.Images[0].LineOffset = m.pageSize() + 2
+			ch.Lines = make([]string, ch.Images[0].LineOffset+1)
+			for i := range ch.Lines {
+				ch.Lines[i] = "Text"
+			}
+			m.layout = nil
+			cols, width, _, margin := m.layoutColumns()
+			if cols != 2 {
+				t.Fatalf("columns with %s photos = %d, want 2", mode, cols)
+			}
+			view := readerApp(m).View()
+			if len(view.Images) != 1 {
+				t.Fatalf("got %d photos, want one in the right column", len(view.Images))
+			}
+			img := view.Images[0]
+			left := margin + width + columnGutterWidth
+			top := m.headerRows() + m.verticalPadding()
+			want := image.Rect(left, top, left+width, top+m.pageSize())
+			if img.Clip == nil || *img.Clip != want || img.X != left+(width-img.Width)/2 || img.Y != top+2 {
+				t.Errorf("right photo at (%d,%d), clip %v, want centered on row 2 of %v", img.X, img.Y, img.Clip, want)
+			}
+		})
 	}
+}
+
+func TestOverlayPhotoLayoutFollowsTerminalWidth(t *testing.T) {
+	m := photoReader(t)
+	m.width, m.height = 120, 24
+	images := m.viewImages()
+	if m.columns() != 1 || len(images) != 1 || images[0].Clip == nil || *images[0].Clip != m.bodyViewport() {
+		t.Fatal("expected one photo clipped to the body in a narrow terminal")
+	}
+	m.width = 160
 	m.prefs.ImageMode = "captions"
-	if got := m.columns(); got != 2 {
-		t.Fatalf("columns with caption-only photos = %d, want 2", got)
+	if m.columns() != 2 || len(m.viewImages()) != 0 {
+		t.Fatal("expected two columns with no overlay in captions mode")
+	}
+}
+
+func TestOverlayPhotoContinuesAcrossGutter(t *testing.T) {
+	m := photoReader(t)
+	m.width, m.height = 160, 24
+	m.prefs.VerticalMargin = 1
+	rows := m.pageSize()
+	m.prefs.ImageHeight = rows + 3
+	images := m.viewImages()
+	if len(images) != 2 {
+		t.Fatalf("got %d placements for a photo spanning both columns, want 2", len(images))
+	}
+	left, right := images[0], images[1]
+	top := m.headerRows() + m.verticalPadding()
+	if left.Key != right.Key || left.Y != top+1 || right.Y != top+1-rows {
+		t.Fatalf("photo offsets = %d, %d, want %d, %d", left.Y, right.Y, top+1, top+1-rows)
+	}
+	if left.Clip == nil || right.Clip == nil || left.Clip.Max.X+columnGutterWidth != right.Clip.Min.X ||
+		left.Clip.Max.Y != top+rows || right.Clip.Min.Y != top {
+		t.Fatalf("photo clips = %v, %v", left.Clip, right.Clip)
+	}
+	// Scroll into the photo so only its caption falls in the second column.
+	m.scrollDown(4)
+	if got := m.viewImages(); len(got) != 1 || got[0].Y != top-3 {
+		t.Errorf("expected one scrolled placement, got %+v", got)
 	}
 }

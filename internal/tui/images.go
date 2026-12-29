@@ -320,59 +320,55 @@ func (m readerModel) viewImages() []tea.Image {
 	if m.layout == nil || len(m.layout.rows) == 0 {
 		return nil
 	}
-	w, _ := termSize(m.width, m.height)
-	column := m.contentWidth()
-	margin := max((w-column)/2, 0)
+	cols, column, totalWidth, margin := m.layoutColumns()
 	pageSize := m.pageSize()
-	promptRows := len(m.promptRows(column, pageSize))
-	padding := m.verticalPadding()
-	bodyOriginY := m.headerRows() + padding + promptRows
-	start := m.rowIndex()
-	end := min(start+max(pageSize-promptRows, 0), len(m.layout.rows))
-	if start >= end {
+	promptRows := len(m.promptRows(totalWidth, pageSize))
+	contentRows := pageSize - promptRows
+	if contentRows <= 0 {
 		return nil
 	}
+	bodyOriginY := m.headerRows() + m.verticalPadding() + promptRows
+	start := m.rowIndex()
+	end := min(start+cols*contentRows, len(m.layout.rows))
 	cellW, cellH := cellSize(m.cellW, m.cellH)
 	gray := m.prefs.ImageMode == "grayscale"
 	viewport := m.bodyViewport()
 	var images []tea.Image
-	for i := start; i < end; {
+	for i := start; i < end; i++ {
 		row := m.layout.rows[i]
 		if !row.photo {
-			i++
+			continue
+		}
+		// Each column draws the photo once, either at its first row or
+		// where the visible part continues at the top of the column.
+		offset := (i - start) % contentRows
+		if row.imageRow != 0 && offset != 0 {
 			continue
 		}
 		photo := m.content.Chapters[row.chapter].Images[row.imageIndex]
 		dispCols, totalRows := calcInlineImageGeometry(column, m.prefs.ImageHeight, photo.Width, photo.Height, cellW, cellH)
-		j := i
-		firstImageRow := -1
-		for j < end && m.layout.rows[j].photo && m.layout.rows[j].chapter == row.chapter && m.layout.rows[j].imageIndex == row.imageIndex {
-			if firstImageRow < 0 && m.layout.rows[j].imageRow < totalRows {
-				firstImageRow = j
-			}
-			j++
-		}
-		if firstImageRow < 0 || photo.Problem != "" || len(photo.Data) == 0 {
-			i = j
+		if row.imageRow >= totalRows || photo.Problem != "" || len(photo.Data) == 0 {
 			continue
 		}
 		address := imageAddress{row.chapter, row.imageIndex}
 		if img, err := m.decodePhoto(address, gray); err == nil && img != nil {
-			row0 := m.layout.rows[firstImageRow]
-			topRow := firstImageRow - row0.imageRow
+			col := (i - start) / contentRows
+			left := margin + col*(column+columnGutterWidth)
 			clip := viewport
+			if cols > 1 {
+				clip = clip.Intersect(image.Rect(left, bodyOriginY, left+column, bodyOriginY+contentRows))
+			}
 			images = append(images, tea.Image{
 				Image:  img,
 				Key:    m.imageKey(address, gray),
-				X:      margin + (column-dispCols)/2,
-				Y:      bodyOriginY + (topRow - start),
+				X:      left + (column-dispCols)/2,
+				Y:      bodyOriginY + offset - row.imageRow,
 				Width:  dispCols,
 				Height: totalRows,
 				Fit:    tea.FitContain,
 				Clip:   &clip,
 			})
 		}
-		i = j
 	}
 	return images
 }

@@ -257,8 +257,6 @@ A raw terminal capture of a real session is in
 
 - PDF text extraction depends on `pdftotext`; layout fidelity varies.
 - CBR is not supported. Convert to CBZ.
-- Two-column reading stays off for books with overlaid photos, because photos
-  anchor to one column.
 - Windows is not tested.
 
 ## Design and brand

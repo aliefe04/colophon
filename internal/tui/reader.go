@@ -156,23 +156,6 @@ func (m readerModel) readingColumnWidth() int {
 	return 72
 }
 
-// overlayPhotos reports whether the reader draws photos over the text.
-// Overlaid photos anchor to one column, so those books stay single-column.
-func (m readerModel) overlayPhotos() bool {
-	if m.prefs.ImageMode != "color" && m.prefs.ImageMode != "grayscale" {
-		return false
-	}
-	if m.content == nil {
-		return false
-	}
-	for i := range m.content.Chapters {
-		if len(m.content.Chapters[i].Images) > 0 {
-			return true
-		}
-	}
-	return false
-}
-
 // layoutColumns returns the visible column count, one column width, the whole
 // content width and the left margin. Two reading-width columns appear when the
 // terminal has room for both plus the gutter.
@@ -181,7 +164,7 @@ func (m readerModel) layoutColumns() (cols, column, content, margin int) {
 	left := min(m.prefs.HorizontalMargin, max((w-16)/2, 0))
 	available := max(w-2*left, 1)
 	width := m.readingColumnWidth()
-	if !m.overlayPhotos() && available >= 2*width+columnGutterWidth {
+	if available >= 2*width+columnGutterWidth {
 		content = 2*width + columnGutterWidth
 		return 2, width, content, max((w-content)/2, 0)
 	}
