@@ -7,6 +7,11 @@ Colophon uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Run colophon with `nix run github:aliefe04/colophon` or build it with
+  `nix build` from a checkout.
+
 ## [0.4.0] - 2026-12-30
 
 ### Performance

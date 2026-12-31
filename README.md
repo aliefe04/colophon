@@ -65,6 +65,10 @@ go install github.com/aliefe04/colophon/cmd/colophon@latest
 # mise
 mise use -g go:github.com/aliefe04/colophon/cmd/colophon@latest
 
+# Nix (flakes)
+nix run github:aliefe04/colophon          # run once
+nix profile add github:aliefe04/colophon  # install
+
 # Prebuilt binary with checksum verification
 curl -fsSL https://raw.githubusercontent.com/aliefe04/colophon/main/install.sh | sh
 

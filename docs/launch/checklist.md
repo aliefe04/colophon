@@ -52,6 +52,7 @@ item only when the evidence exists in the repository or a release.
 - [x] PR to `omacom/omarchy-pkgs` (`pkgbuilds/colophon-reader-bin/` + `.omarchy/package.json`): https://github.com/omacom/omarchy-pkgs/pull/6987
 - [ ] omarchyapps.com entry (automatic once the omarchy-pkgs PR merges; the site mirrors `omacom/omarchy-pkgs`)
 - [x] `mise` snippet in README (`mise use -g go:github.com/aliefe04/colophon/cmd/colophon@latest`)
+- [x] Nix flake (`flake.nix`) and `nix run` command in README
 - [x] awesome-tui PR: https://github.com/rothgar/awesome-tuis/pull/1141
 - [ ] The Terminal Index submission (needs 10 repository stars; 0 now)
 - [ ] Homebrew core application once the repository reaches 225 stars
