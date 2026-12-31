@@ -1,6 +1,6 @@
 # Maintainer: Ali Efe Çakıcı <aliefe04@users.noreply.github.com>
 pkgname=colophon-reader-bin
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=1
 pkgdesc="Terminal ebook reader with a memory"
 arch=('x86_64' 'aarch64')
@@ -10,8 +10,8 @@ options=('!strip')
 
 source_x86_64=("colophon-${pkgver}-x86_64.tar.gz::https://github.com/aliefe04/colophon/releases/download/v${pkgver}/colophon_${pkgver}_linux_amd64.tar.gz")
 source_aarch64=("colophon-${pkgver}-aarch64.tar.gz::https://github.com/aliefe04/colophon/releases/download/v${pkgver}/colophon_${pkgver}_linux_arm64.tar.gz")
-sha256sums_x86_64=('882502d260905dc9820e806d42e3e92bc1592dfbece3ac10e0ba12cf4a8ed47e')
-sha256sums_aarch64=('66294feebf6d2ff51bb44259c656517d5ead5884ae058338e70daa659f229a29')
+sha256sums_x86_64=('9b4ed22a96aa41cc541b9504a311430e7ddd433fe879223208ac8900999d17bd')
+sha256sums_aarch64=('726bc7bd663115fe13a09480a3ae7acf78f13a467983d5f563c92f52f774eb53')
 
 package() {
 	install -Dm755 "${srcdir}/colophon" "${pkgdir}/usr/bin/colophon"
