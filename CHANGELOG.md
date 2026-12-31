@@ -7,9 +7,14 @@ Colophon uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
 ### Added
 
-- Run colophon with `nix run github:aliefe04/colophon` or build it with
+- Six named reading themes: `nord`, `gruvbox`, `solarized`, `dracula`,
+  `catppuccin`, and light `paper`. Each has its own background and accent
+  palette and is available in the settings screen.
+- Nix flake support. Run `nix run github:aliefe04/colophon` or build with
   `nix build` from a checkout.
 
 ## [0.4.0] - 2026-12-30
@@ -113,7 +118,8 @@ Colophon uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Linux and macOS builds for amd64 and arm64, with `.deb` and `.rpm` packages,
   checksums, an install script, an AUR PKGBUILD, and a Homebrew formula.
 
-[Unreleased]: https://github.com/aliefe04/colophon/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/aliefe04/colophon/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/aliefe04/colophon/releases/tag/v0.5.0
 [0.4.0]: https://github.com/aliefe04/colophon/releases/tag/v0.4.0
 [0.3.0]: https://github.com/aliefe04/colophon/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aliefe04/colophon/releases/tag/v0.2.0

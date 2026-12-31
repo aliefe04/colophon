@@ -18,7 +18,7 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          version = self.shortRev or "dev";
+          version = "0.5.0";
         in
         {
           default = pkgs.buildGoModule {
@@ -35,7 +35,12 @@
               "-X main.version=${version}"
             ];
 
-            meta.mainProgram = "colophon";
+            meta = {
+              mainProgram = "colophon";
+              description = "Terminal ebook reader with a memory";
+              homepage = "https://github.com/aliefe04/colophon";
+              license = pkgs.lib.licenses.mit;
+            };
           };
         }
       );
