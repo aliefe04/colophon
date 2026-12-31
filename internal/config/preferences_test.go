@@ -325,6 +325,16 @@ func TestLibraryDirsValidation(t *testing.T) {
 	}
 }
 
+func TestAllThemesAreAccepted(t *testing.T) {
+	for _, theme := range Themes {
+		prefs := DefaultPreferences()
+		prefs.Theme = theme
+		if err := prefs.Validate(); err != nil {
+			t.Errorf("Validate rejected theme %q: %v", theme, err)
+		}
+	}
+}
+
 func TestTerminalThemeIsAccepted(t *testing.T) {
 	useHome(t)
 	prefs := DefaultPreferences()

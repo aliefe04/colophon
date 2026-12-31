@@ -55,7 +55,7 @@ type NavigationKeys struct {
 
 // Option lists. The settings screen cycles through these in order.
 var (
-	Themes        = []string{"auto", "dark", "light", "sepia", "terminal"}
+	Themes        = []string{"auto", "dark", "light", "sepia", "nord", "gruvbox", "solarized", "dracula", "catppuccin", "paper", "terminal"}
 	Accents       = []string{"blue", "green", "amber", "purple", "rose"}
 	ReadingModes  = []string{"page", "scroll"}
 	Alignments    = []string{"left", "justify"}

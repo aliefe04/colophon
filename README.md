@@ -123,7 +123,7 @@ Full key tables live in [docs/keybindings.md](docs/keybindings.md).
 | Typography | Headings, epigraphs, quotations, pull quotes, captions, attribution lines; justified body text; page and scroll modes |
 | Options | Hyphenation, first-line indent, chapter page breaks, page overlap, reading margins |
 | Images | Inline images and a viewer with zoom and pan, grayscale, captions or hidden modes, open original in system viewer |
-| Themes | `auto`, `dark`, `light`, `sepia`, and `terminal` (no forced colours, ANSI accents) |
+| Themes | `auto`, `dark`, `light`, `sepia`, `nord`, `gruvbox`, `solarized`, `dracula`, `catppuccin`, `paper`, and `terminal` (no forced colours, ANSI accents) |
 | Navigation | Table of contents, search, chapter stepping, history back (`backspace`), link picker |
 | Memory | Bookmarks, coloured highlights, notes, history, reading time and sessions |
 | Clipboard | OSC 52 copy of quotes or paragraphs as Markdown or plain text |
